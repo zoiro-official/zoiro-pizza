@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOIRO Pizza &amp; Broast — Vehari | Complete Menu</title>
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-dark: #c1121f;
+            --secondary: #ffb703;
+            --dark: #1d1e22;
+            --darker: #121316;
+            --light: #f8f9fa;
+            --gray: #adb5bd;
+            --whatsapp: #25D366;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background-color: var(--darker);
+            color: var(--light);
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        header {
+            background-color: rgba(18, 19, 22, 0.95);
+            border-bottom: 1px solid #2b2d35;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .brand {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--secondary);
+            letter-spacing: 0.5px;
+        }
+        .brand span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        nav {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: var(--secondary);
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.65rem 1.3rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s, background 0.2s;
+            border: none;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: #111;
+        }
+        .hero {
+            text-align: center;
+            padding: 4.5rem 5% 3.5rem;
+            background: radial-gradient(circle at top, #2a181c 0%, var(--darker) 70%);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 183, 3, 0.15);
+            color: var(--secondary);
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 183, 3, 0.3);
+        }
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 2rem;
+            color: #d1d5db;
+            font-size: 1.1rem;
+        }
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+        .highlights {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+        .section {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .section-tag {
+            color: var(--secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        .section-header h2 {
+            font-size: 2rem;
+            margin: 0.4rem 0;
+        }
+        .section-header p {
+            color: var(--gray);
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .card {
+            background: var(--dark);
+            border: 1px solid #2c2e37;
+            border-radius: 14px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.4rem;
+        }
+        .card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #2c2e37;
+            padding-top: 1rem;
+        }
+        .price {
+            font-weight: 800;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+        .combo-banner {
+            background: linear-gradient(135deg, #2b1519, #1d1e22);
+            border: 1px solid var(--primary);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.5rem;
+        }
+        .feature-card {
+            background: var(--dark);
+            border: 1px solid #2c2e37;
+            border-radius: 14px;
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+        }
+        .feature-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+        }
+        .feature-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+        .feature-card p {
+            color: var(--gray);
+            font-size: 0.92rem;
+        }
+        footer {
+            background: #0d0e11;
+            border-top: 1px solid #262830;
+            padding: 3.5rem 5% 1.5rem;
+            margin-top: 3rem;
+        }
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto 2.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+        .footer-col h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .footer-col p, .footer-col li {
+            color: var(--gray);
+            font-size: 0.92rem;
+            margin-bottom: 0.5rem;
+            list-style: none;
+        }
+        .footer-col a:hover {
+            color: #fff;
+        }
+        .status-open {
+            color: #4ade80;
+            font-weight: 700;
+            margin-top: 0.4rem;
+        }
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #1f2128;
+            padding-top: 1.5rem;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="home">
+        <div class="brand">
+            ZOIRO
+            <span>PIZZA &amp; BROAST &middot; VEHARI</span>
+        </div>
+        <nav>
+            <a href="#menu">Menu</a>
+            <a href="#offers">Offers</a>
+            <a href="#why-us">Why Us</a>
+            <a href="#contact">Contact</a>
+            <a href="https://wa.me/923046292822?text=Assalam-o-Alaikum%20ZOIRO!%20I%20would%20like%20to%20place%20an%20order." target="_blank" class="btn btn-primary">Order Now</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="badge">&#9733; Complete Menu &#9733;</div>
+        <h1>ZOIRO PIZZA &amp; BROAST</h1>
+        <p>Good Food, Good Mood. Taste the real goodness with our freshly baked pizzas, crispy broast, juicy burgers &amp; more — right here in Vehari.</p>
+        <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">&#127829; Explore Menu</a>
+            <a href="https://wa.me/923046292822?text=Assalam-o-Alaikum%20ZOIRO!%20I%20want%20to%20order%20from%20your%20menu." target="_blank" class="btn btn-whatsapp">&#128172; Order on WhatsApp</a>
+        </div>
+        <div class="highlights">
+            <span>&#128293; Fresh &amp; Hot</span>
+            <span>&#9889; Fast Delivery</span>
+            <span>&#128175; 100% Halal</span>
+            <span>&#128205; Vehari, Pakistan</span>
+        </div>
+    </section>
+
+    <section class="section" id="menu">
+        <div class="section-header">
+            <div class="section-tag">Our Complete Menu</div>
+            <h2>What Would You Like Today?</h2>
+            <p>Tap &ldquo;Order&rdquo; on any item — WhatsApp will open with your order pre-filled.</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="card">
+                <div>
+                    <h3>ZOIRO Special Pizza</h3>
+                    <p>Loaded with marinated chicken, olives, mushrooms, capsicum &amp; extra mozzarella cheese.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="price">Rs. 1,199</span>
+                    <a href="https://wa.me/923046292822?text=Hi%20ZOIRO!%20I%20want%20to%20order:%20ZOIRO%20Special%20Pizza" target="_blank" class="btn btn-whatsapp">Order</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <h3>Crispy Chicken Broast</h3>
+                    <p>Golden, crunchy, and juicy fried chicken served with signature garlic mayo sauce &amp; fries.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="price">Rs. 650</span>
+                    <a href="https://wa.me/923046292822?text=Hi%20ZOIRO!%20I%20want%20to%20order:%20Crispy%20Chicken%20Broast" target="_blank" class="btn btn-whatsapp">Order</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <h3>Zinger Crunch Burger</h3>
+                    <p>Crispy spiced chicken fillet topped with fresh lettuce and creamy sauce in a toasted bun.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="price">Rs. 450</span>
+                    <a href="https://wa.me/923046292822?text=Hi%20ZOIRO!%20I%20want%20to%20order:%20Zinger%20Crunch%20Burger" target="_blank" class="btn btn-whatsapp">Order</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <h3>Hot &amp; Crispy Wings</h3>
+                    <p>10 pieces of freshly fried spicy chicken wings tossed in ZOIRO signature seasoning.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="price">Rs. 550</span>
+                    <a href="https://wa.me/923046292822?text=Hi%20ZOIRO!%20I%20want%20to%20order:%20Hot%20%26%20Crispy%20Wings" target="_blank" class="btn btn-whatsapp">Order</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="combo-banner" id="offers">
+            <div>
+                <h3>&#127881; Special Combos Available!</h3>
+                <p style="color: #d1d5db; margin-top: 0.3rem;">Solo Starters &amp; Ultimate Combos — perfect for one or the whole family.</p>
+            </div>
+            <a href="https://wa.me/923046292822?text=Hi%20ZOIRO!%20Please%20share%20your%20Special%20Combos%20details." target="_blank" class="btn btn-primary">Ask About Combos &rarr;</a>
+        </div>
+    </section>
+
+    <section class="section" id="why-us">
+        <div class="section-header">
+            <div class="section-tag">Why Choose ZOIRO</div>
+            <h2>The ZOIRO Promise</h2>
+            <p>We don&rsquo;t just serve food — we serve happiness</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">&#127829;</div>
+                <h4>Freshly Baked</h4>
+                <p>Every pizza made to order with premium ingredients.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128293;</div>
+                <h4>Hot &amp; Crispy</h4>
+                <p>Broast and wings fried fresh, never pre-made.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#9889;</div>
+                <h4>Fast Service</h4>
+                <p>Quick preparation and delivery across Vehari.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#128175;</div>
+                <h4>100% Halal</h4>
+                <p>All ingredients certified halal and fresh.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>ZOIRO Pizza &amp; Broast</h4>
+                <p>Good Food, Good Mood. Taste the Real Goodness — serving Vehari with love.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#offers">Special Combos</a></li>
+                    <li><a href="#why-us">Why Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>&#128205; Vehari, Pakistan</p>
+                <p>&#128222; <a href="tel:03046292822">0304-6292822</a></p>
+                <p>&#128172; <a href="https://wa.me/923046292822" target="_blank">WhatsApp Order</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Opening Hours</h4>
+                <p>Mon – Sun: 11:00 AM – 1:00 AM</p>
+                <p class="status-open">&#128994; Open Now</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 ZOIRO Pizza &amp; Broast, Vehari. All rights reserved. | Eat Fresh... Live Happy...
+        </div>
+    </footer>
+
+</body>
+</html>
