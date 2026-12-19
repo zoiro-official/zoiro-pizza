@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZOIRO Pizza & Broast — Vehari | Complete Menu</title>
+<meta name="description" content="ZOIRO Pizza & Broast, Vehari — Burgers, Pizza, Broast, Wings, Wraps & more. Order now on WhatsApp 0304-6292822.">
+<meta name="keywords" content="ZOIRO, Pizza, Broast, Vehari, Burgers, Wings, Wraps, Pasta, Fast Food, Pakistan">
+
+<style>
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --gold:#f5b301; --gold-2:#ffd75e; --red:#c8102e;
+    --dark:#0d0d0d; --dark-2:#171717; --dark-3:#222;
+    --gray:#9a9a9a; --whatsapp:#25D366;
+  }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; background:var(--dark); color:#fff; line-height:1.6; overflow-x:hidden; }
+  h1,h2,h3,.brand{ font-family:Georgia,'Times New Roman',serif; }
+
+  header{
+    position:sticky; top:0; z-index:1000;
+    background:rgba(13,13,13,0.97); backdrop-filter:blur(10px);
+    padding:12px 20px; display:flex; justify-content:space-between; align-items:center;
+    border-bottom:2px solid var(--gold);
+  }
+  .brand{ font-size:22px; font-weight:900; letter-spacing:1px;
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .brand small{ display:block; font-family:system-ui,sans-serif; font-size:9px;
+    letter-spacing:4px; color:#fff; font-weight:600; -webkit-text-fill-color:#fff; }
+  nav{ display:flex; align-items:center; gap:16px; }
+  nav a{ color:#fff; text-decoration:none; font-size:13px; font-weight:500; transition:0.3s; }
+  nav a:hover{ color:var(--gold); }
+  .nav-cta{ background:var(--whatsapp); color:#fff !important; padding:7px 16px; border-radius:30px; font-weight:700; font-size:12px; }
+  @media(max-width:820px){ nav a:not(.nav-cta){ display:none; } }
+
+  .hero{ position:relative; min-height:72vh; display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:60px 18px; overflow:hidden;
+    background:radial-gradient(circle at center, #261a08 0%, #0d0d0d 75%); }
+  .hero-content{ position:relative; z-index:2; max-width:820px; }
+  .hero-badge{ display:inline-block; border:1px solid var(--gold); color:var(--gold);
+    padding:5px 18px; border-radius:30px; font-size:11px; letter-spacing:3px;
+    text-transform:uppercase; margin-bottom:16px; font-weight:600; background:rgba(245,179,1,0.12); }
+  .hero h1{ font-size:clamp(36px,8vw,78px); line-height:1.05; margin-bottom:10px;
+    background:linear-gradient(180deg,#fff,var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero h1 span{ display:block; font-size:0.42em; letter-spacing:5px; color:var(--gold);
+    -webkit-text-fill-color:var(--gold); margin-top:6px; }
+  .hero p{ color:#e8e8e8; font-size:clamp(14px,2vw,18px); max-width:580px; margin:14px auto 26px; font-weight:300; }
+  .hero-btns{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn{ padding:12px 30px; border-radius:40px; text-decoration:none; font-weight:700;
+    font-size:14px; transition:0.3s; display:inline-flex; align-items:center; gap:7px; }
+  .btn-primary{ background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#000; }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 10px 26px rgba(245,179,1,0.45); }
+  .btn-outline{ border:2px solid #fff; color:#fff; }
+  .btn-outline:hover{ background:#fff; color:#000; transform:translateY(-3px); }
+  .hero-tags{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:26px; font-size:12px; color:#ddd; }
+  .hero-tags span{ background:rgba(255,255,255,0.08); padding:5px 12px; border-radius:20px; border:1px solid rgba(245,179,1,0.3); }
+
+  .section{ padding:60px 16px; max-width:1180px; margin:auto; }
+  .section-head{ text-align:center; margin-bottom:36px; }
+  .eyebrow{ color:var(--gold); font-size:11px; letter-spacing:4px; text-transform:uppercase; font-weight:700; margin-bottom:6px; }
+  .section-head h2{ font-size:clamp(26px,4.5vw,42px); color:#fff; margin-bottom:6px; }
+  .section-head h2 span{ color:var(--gold); }
+  .section-head p{ color:var(--gray); max-width:540px; margin:auto; font-size:14px; }
+
+  .menu-cat{ margin-bottom:50px; }
+  .cat-title{ display:flex; align-items:center; gap:12px; margin-bottom:20px; padding-bottom:10px; border-bottom:2px solid rgba(245,179,1,0.25); }
+  .cat-title .num{ background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#000;
+    width:36px; height:36px; border-radius:9px; display:flex; align-items:center;
+    justify-content:center; font-weight:800; font-size:15px; flex-shrink:0; font-family:system-ui,sans-serif; }
+  .cat-title h3{ font-size:clamp(18px,3vw,25px); color:#fff; font-family:system-ui,sans-serif; font-weight:700; }
+  .cat-title h3 em{ color:var(--gold); font-style:normal; font-size:0.68em; font-weight:500; }
+
+  .menu-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:18px; }
+  .menu-card{ background:linear-gradient(180deg,var(--dark-2),var(--dark-3));
+    border-radius:16px; overflow:hidden; border:1px solid rgba(245,179,1,0.18);
+    transition:0.35s; display:flex; flex-direction:column; position:relative; }
+  .menu-card:hover{ transform:translateY(-7px); border-color:var(--gold); box-shadow:0 14px 36px rgba(245,179,1,0.18); }
+  .menu-card .badge{ position:absolute; top:10px; left:10px; z-index:2; background:var(--red); color:#fff;
+    font-size:9.5px; font-weight:800; padding:3px 9px; border-radius:20px; text-transform:uppercase; }
+  .menu-card .badge.gold{ background:var(--gold); color:#000; }
+  .menu-thumb{ width:100%; height:135px; display:flex; align-items:center; justify-content:center;
+    font-size:52px; background:linear-gradient(135deg,#1d1d1d,#2b2211); border-bottom:1px solid rgba(245,179,1,0.15); }
+  .menu-info{ padding:14px; flex:1; display:flex; flex-direction:column; }
+  .menu-info h4{ font-size:15px; color:#fff; font-weight:700; margin-bottom:4px; font-family:system-ui,sans-serif; }
+  .menu-info p{ font-size:12px; color:#aaa; flex:1; margin-bottom:12px; line-height:1.45; }
+  .menu-footer{ display:flex; justify-content:space-between; align-items:center; gap:7px; }
+  .price{ font-size:18px; font-weight:800; color:var(--gold); font-family:Georgia,serif; white-space:nowrap; }
+  .order-btn{ background:var(--whatsapp); color:#fff; padding:7px 12px; border-radius:30px;
+    text-decoration:none; font-size:11.5px; font-weight:700; transition:0.3s;
+    display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+  .order-btn:hover{ background:#1da851; transform:scale(1.05); }
+
+  .offers{ background:linear-gradient(90deg,var(--red),#7a0a1c); padding:28px 16px; text-align:center; color:#fff; }
+  .offers h3{ font-size:clamp(20px,3.5vw,30px); margin-bottom:5px; }
+  .offers h3 span{ color:var(--gold-2); }
+  .offers p{ font-size:13px; color:#ffe9c9; margin-bottom:14px; }
+  .offers a{ display:inline-block; background:#fff; color:var(--red); padding:10px 26px;
+    border-radius:30px; text-decoration:none; font-weight:800; font-size:13px; transition:0.3s; }
+  .offers a:hover{ background:var(--gold); color:#000; transform:scale(1.05); }
+
+  .features-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+  .feature{ background:var(--dark-2); border:1px solid rgba(245,179,1,0.15); padding:22px 16px; border-radius:14px; text-align:center; transition:0.35s; }
+  .feature:hover{ border-color:var(--gold); transform:translateY(-5px); }
+  .feature .icon{ font-size:30px; margin-bottom:8px; }
+  .feature h4{ color:var(--gold); font-size:15px; margin-bottom:5px; font-family:system-ui,sans-serif; }
+  .feature p{ color:#aaa; font-size:12.5px; line-height:1.45; }
+
+  footer{ background:#080808; border-top:2px solid var(--gold); padding:46px 16px 22px; }
+  .footer-grid{ max-width:1180px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:28px; }
+  .footer-col h4{ color:var(--gold); font-size:16px; margin-bottom:12px; font-family:Georgia,serif; }
+  .footer-col p, .footer-col a{ color:#bbb; font-size:12.5px; text-decoration:none; display:block; margin-bottom:6px; transition:0.3s; }
+  .footer-col a:hover{ color:var(--gold); }
+  .footer-bottom{ max-width:1180px; margin:28px auto 0; padding-top:18px; border-top:1px solid rgba(255,255,255,0.08); text-align:center; font-size:12px; color:#777; }
+
+  .whatsapp-float{ position:fixed; bottom:18px; right:18px; z-index:2000;
+    background:var(--whatsapp); width:54px; height:54px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 22px rgba(37,211,102,0.55); transition:0.3s; text-decoration:none; color:#fff; font-size:26px; }
+  .whatsapp-float:hover{ transform:scale(1.12); }
+
+  .reveal{ opacity:0; transform:translateY(28px); transition:0.7s ease; }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">ZOIRO<small>PIZZA & BROAST · VEHARI</small></div>
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#offers">Offers</a>
+    <a href="#why">Why Us</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/923046292822" target="_blank" class="nav-cta">Order Now</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">★ Complete Menu ★</div>
+    <h1>ZOIRO<span>PIZZA & BROAST</span></h1>
+    <p>Good Food, Good Mood. Taste the real goodness with our freshly baked pizzas, crispy broast, juicy burgers & more — right here in Vehari.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary">🍕 Explore Menu</a>
+      <a href="https://wa.me/923046292822" target="_blank" class="btn btn-outline">💬 Order on WhatsApp</a>
+    </div>
+    <div class="hero-tags">
+      <span>🔥 Fresh & Hot</span><span>⚡ Fast Delivery</span><span>💯 100% Halal</span><span>📍 Vehari, Pakistan</span>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" id="menu">
+  <div class="section-head">
+    <div class="eyebrow">Our Complete Menu</div>
+    <h2>What Would You Like <span>Today?</span></h2>
+    <p>Tap "Order" on any item — WhatsApp will open with your order pre-filled.</p>
+  </div>
+  <div id="menuContainer"></div>
+</section>
+
+<section class="offers reveal" id="offers">
+  <h3>🎉 Special Combos <span>Available!</span></h3>
+  <p>Solo Starters & Ultimate Combos — perfect for one or the whole family.</p>
+  <a href="https://wa.me/923046292822?text=Hi%20ZOIRO!%20I%20want%20to%20know%20about%20your%20Special%20Combos." target="_blank">Ask About Combos →</a>
+</section>
+
+<section class="section reveal" id="why">
+  <div class="section-head">
+    <div class="eyebrow">Why Choose ZOIRO</div>
+    <h2>The ZOIRO <span>Promise</span></h2>
+    <p>We don't just serve food — we serve happiness</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature"><div class="icon">🍕</div><h4>Freshly Baked</h4><p>Every pizza made to order with premium ingredients.</p></div>
+    <div class="feature"><div class="icon">🔥</div><h4>Hot & Crispy</h4><p>Broast and wings fried fresh, never pre-made.</p></div>
+    <div class="feature"><div class="icon">⚡</div><h4>Fast Service</h4><p>Quick preparation and delivery across Vehari.</p></div>
+    <div class="feature"><div class="icon">💯</div><h4>100% Halal</h4><p>All ingredients certified halal and fresh.</p></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-col"><h4>ZOIRO Pizza & Broast</h4><p>Good Food, Good Mood. Taste the Real Goodness — serving Vehari with love.</p></div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="#home">Home</a><a href="#menu">Menu</a><a href="#offers">Special Combos</a><a href="#why">Why Us</a></div>
+    <div class="footer-col"><h4>Contact</h4><p>📍 Vehari, Pakistan</p><p>📞 <a href="tel:03046292822" style="display:inline; color:var(--gold);">0304-6292822</a></p><p>💬 <a href="https://wa.me/923046292822" target="_blank" style="display:inline; color:var(--gold);">WhatsApp Order</a></p></div>
+    <div class="footer-col"><h4>Opening Hours</h4><p>Mon – Sun: 11:00 AM – 1:00 AM</p><p style="color:var(--gold); margin-top:8px;">🟢 Open Now</p></div>
+  </div>
+  <div class="footer-bottom">© 2025 ZOIRO Pizza & Broast, Vehari. All rights reserved. | Eat Fresh... Live Happy...</div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/923046292822" target="_blank" aria-label="Order on WhatsApp">💬</a>
+
+<script>
+const WHATSAPP_NUMBER = "923046292822";
+
+const menuData = [
+  { num:"1", title:"Spicy Injected Broast", emoji:"🍗", items:[
+    {name:"02 Pcs Broast", desc:"2 pcs crispy fried broast + bun", price:650, badge:"Popular"},
+    {name:"04 Pcs Broast (Half)", desc:"Half broast with fries & bun", price:1300, badge:"Value"},
+    {name:"08 Pcs Broast (Full)", desc:"Full broast — perfect for family", price:2300, badge:"Family Pack"},
+    {name:"Extra Bun", desc:"Fresh soft bun", price:50}
+  ]},
+  { num:"2", title:"Burgers", emoji:"🍔", items:[
+    {name:"Zinger Mex", desc:"Crispy zinger patty with Mexican sauce", price:280},
+    {name:"Habibi Blaze", desc:"Spicy flame-grilled burger", price:350, badge:"Spicy"},
+    {name:"Glazing Flame", desc:"Glazed patty with smoky flavor", price:450},
+    {name:"Arabian Smoke", desc:"Arabian-style smoked burger", price:450, badge:"Chef's Pick"}
+  ]},
+  { num:"3", title:"Pizza Menu", emoji:"🍕", subtitle:"All Flavors & Crust Tiers", items:[
+    {name:"Delicious Fajita", desc:"Fajita chicken, peppers & cheese", price:560},
+    {name:"Super Supreme", desc:"Loaded with chicken & veggies", price:560, badge:"Bestseller"},
+    {name:"Creamy Chicken Ranch", desc:"Creamy ranch with tender chicken", price:560},
+    {name:"Afghani Tikka", desc:"Afghani tikka with rich spices", price:560}
+  ]},
+  { num:"3A", title:"Ultimate Pizza Flavors", emoji:"🍕", items:[
+    {name:"Artisan Pepperoni", desc:"Classic pepperoni, artisan style", price:590, badge:"New"},
+    {name:"Milky Malai", desc:"Creamy malai base, rich taste", price:590},
+    {name:"Cheese Margarita", desc:"Pure cheese & tomato classic", price:590},
+    {name:"Nandos Special", desc:"Nando's-style spicy special", price:590, badge:"Spicy"}
+  ]},
+  { num:"3C", title:"ZORO Specials Pizza Flavors", emoji:"⭐", items:[
+    {name:"Creamy Crunchy", desc:"Creamy & crunchy special pizza", price:620},
+    {name:"Legend Ranch", desc:"Legendary ranch-flavored pizza", price:620, badge:"Signature"},
+    {name:"ZORO Signature", desc:"Our signature special pizza", price:620, badge:"Signature"},
+    {name:"Cheesy Fajita", desc:"Cheesy fajita with chicken", price:620}
+  ]},
+  { num:"4", title:"Wraps, Stuff Rolls & Pasta", emoji:"🌯", items:[
+    {name:"Wrap N Go Regular", desc:"Fresh wrap with crispy filling", price:470},
+    {name:"Wrap N Go Zoro Secret", desc:"Zoro's secret sauce wrap", price:600, badge:"Secret"},
+    {name:"Stuff Roll Pizza Fries", desc:"Pizza-filled stuffed rolls with fries", price:500},
+    {name:"Pasta: Chunk N Crunch", desc:"Creamy pasta with crunchy chicken", price:450}
+  ]},
+  { num:"5", title:"Wings Hub", emoji:"🍗", items:[
+    {name:"Hot Wings", desc:"Spicy hot chicken wings", price:500, badge:"Spicy"},
+    {name:"Oven Baked Wings", desc:"Oven-baked tender wings", price:550},
+    {name:"BBQ Sauce Wings", desc:"BBQ glazed wings", price:550},
+    {name:"Buffalo Wings", desc:"Classic buffalo-style wings", price:550}
+  ]}
+];
+
+const container = document.getElementById("menuContainer");
+menuData.forEach(cat => {
+  const section = document.createElement("div");
+  section.className = "menu-cat";
+  const sub = cat.subtitle ? ` <em>(${cat.subtitle})</em>` : "";
+  let cardsHtml = "";
+  cat.items.forEach(item => {
+    const badgeHtml = item.badge ? `<span class="badge">${item.badge}</span>` : "";
+    const msg = encodeURIComponent(`Hi ZOIRO! I want to order: ${item.name} (Rs. ${item.price})`);
+    cardsHtml += `
+      <div class="menu-card">
+        ${badgeHtml}
+        <div class="menu-thumb">${cat.emoji}</div>
+        <div class="menu-info">
+          <h4>${item.name}</h4>
+          <p>${item.desc}</p>
+          <div class="menu-footer">
+            <span class="price">Rs. ${item.price}</span>
+            <a class="order-btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank">Order</a>
+          </div>
+        </div>
+      </div>`;
+  });
+  section.innerHTML = `
+    <div class="cat-title">
+      <div class="num">${cat.num}</div>
+      <h3>${cat.emoji} ${cat.title}${sub}</h3>
+    </div>
+    <div class="menu-grid">${cardsHtml}</div>`;
+  container.appendChild(section);
+});
+
+const reveals = document.querySelectorAll(".reveal");
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add("visible");
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
